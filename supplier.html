@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Suppliers - SCM</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .container {
+            display: flex;
+        }
+
+        .sidebar {
+            width: 200px;
+            background: #333;
+            height: 100vh;
+            padding-top: 20px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 10px;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover {
+            background: purple;
+        }
+
+        .main {
+            flex: 1;
+            padding: 20px;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 6px 10px;
+            background: purple;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .delete-btn {
+            background: red;
+        }
+
+        .search-box {
+            margin: 10px 0;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Supplier Management</div>
+</header>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="supplier.html">Suppliers</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="orders.html">Orders</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <h2>Suppliers</h2>
+
+        <!-- SEARCH -->
+        <div class="search-box">
+            <input type="text" id="search" placeholder="Search supplier..." onkeyup="searchSupplier()">
+        </div>
+
+        <!-- ADD FORM -->
+        <h3>Add Supplier</h3>
+        <input type="text" id="name" placeholder="Supplier Name">
+        <input type="text" id="location" placeholder="Location">
+        <button class="btn" onclick="addSupplier()">Add</button>
+
+        <!-- TABLE -->
+        <table border="1" id="supplierTable">
+            <tr>
+                <th>Name</th>
+                <th>Location</th>
+                <th>Action</th>
+            </tr>
+        </table>
+
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+let suppliers = JSON.parse(localStorage.getItem("suppliers")) || [];
+
+function displaySuppliers() {
+    let table = document.getElementById("supplierTable");
+
+    table.innerHTML = `
+        <tr>
+            <th>Name</th>
+            <th>Location</th>
+            <th>Action</th>
+        </tr>
+    `;
+
+    suppliers.forEach((sup, index) => {
+        table.innerHTML += `
+            <tr>
+                <td>${sup.name}</td>
+                <td>${sup.location}</td>
+                <td><button class="btn delete-btn" onclick="deleteSupplier(${index})">Delete</button></td>
+            </tr>
+        `;
+    });
+}
+
+function addSupplier() {
+    let name = document.getElementById("name").value;
+    let location = document.getElementById("location").value;
+
+    if(name === "" || location === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    suppliers.push({name, location});
+    localStorage.setItem("suppliers", JSON.stringify(suppliers));
+
+    displaySuppliers();
+
+    document.getElementById("name").value = "";
+    document.getElementById("location").value = "";
+}
+
+function deleteSupplier(index) {
+    suppliers.splice(index, 1);
+    localStorage.setItem("suppliers", JSON.stringify(suppliers));
+    displaySuppliers();
+}
+
+function searchSupplier() {
+    let input = document.getElementById("search").value.toLowerCase();
+    let rows = document.querySelectorAll("#supplierTable tr");
+
+    rows.forEach((row, i) => {
+        if(i === 0) return;
+
+        let text = row.innerText.toLowerCase();
+        row.style.display = text.includes(input) ? "" : "none";
+    });
+}
+
+displaySuppliers();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact - SCM</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .container { display: flex; }
+
+        .sidebar {
+            width: 200px;
+            background: #333;
+            height: 100vh;
+            padding-top: 20px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 10px;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover { background: purple; }
+
+        .main { flex: 1; padding: 20px; }
+
+        form {
+            max-width: 400px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+        }
+
+        .btn {
+            background: purple;
+            color: white;
+            border: none;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .success {
+            color: green;
+            margin-top: 10px;
+        }
+
+        .info {
+            margin-top: 20px;
+        }
+
+        iframe {
+            margin-top: 20px;
+            width: 100%;
+            height: 250px;
+            border: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Contact Us</div>
+</header>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="supplier.html">Suppliers</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="orders.html">Orders</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+
+        <h2>Contact Us</h2>
+
+        <!-- FORM -->
+        <form onsubmit="submitForm(event)">
+            <input type="text" id="name" placeholder="Your Name" required>
+            <input type="email" id="email" placeholder="Your Email" required>
+            <input type="text" id="phone" placeholder="Phone Number" required>
+            <textarea id="message" placeholder="Your Message" required></textarea>
+            <button class="btn">Send Message</button>
+        </form>
+
+        <p class="success" id="successMsg"></p>
+
+        <!-- COMPANY INFO -->
+        <div class="info">
+            <h3>Our Office</h3>
+            <p>Supply Chain Pvt Ltd</p>
+            <p>Hyderabad, India</p>
+            <p>Email: support@scm.com</p>
+            <p>Phone: +91 9876543210</p>
+        </div>
+
+        <!-- GOOGLE MAP -->
+        <iframe src="https://www.google.com/maps?q=Hyderabad&output=embed"></iframe>
+
+    </div>
+
+</div>
+
+<script>
+function submitForm(event) {
+    event.preventDefault();
+
+    document.getElementById("successMsg").innerText = 
+        "Message sent successfully! We will contact you soon.";
+
+    // Clear form
+    document.getElementById("name").value = "";
+    document.getElementById("email").value = "";
+    document.getElementById("phone").value = "";
+    document.getElementById("message").value = "";
+}
+</script>
+
+</body>
+</html>

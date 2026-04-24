@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Inventory - SCM</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .container {
+            display: flex;
+        }
+
+        .sidebar {
+            width: 200px;
+            background: #333;
+            height: 100vh;
+            padding-top: 20px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 10px;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover {
+            background: purple;
+        }
+
+        .main {
+            flex: 1;
+            padding: 20px;
+        }
+
+        table {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 6px 10px;
+            background: purple;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .delete-btn {
+            background: red;
+        }
+
+        input {
+            padding: 8px;
+            margin: 5px;
+        }
+
+        .search-box {
+            margin: 10px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Inventory Management</div>
+</header>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="supplier.html">Suppliers</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="orders.html">Orders</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <h2>Inventory</h2>
+
+        <!-- SEARCH -->
+        <div class="search-box">
+            <input type="text" id="search" placeholder="Search product..." onkeyup="searchProduct()">
+        </div>
+
+        <!-- ADD PRODUCT -->
+        <h3>Add Product</h3>
+        <input type="text" id="product" placeholder="Product Name">
+        <input type="number" id="quantity" placeholder="Quantity">
+        <input type="number" id="price" placeholder="Price">
+        <button class="btn" onclick="addProduct()">Add</button>
+
+        <!-- TABLE -->
+        <table border="1" id="inventoryTable">
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Price</th>
+                <th>Action</th>
+            </tr>
+        </table>
+
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+let products = JSON.parse(localStorage.getItem("products")) || [];
+
+function displayProducts() {
+    let table = document.getElementById("inventoryTable");
+
+    table.innerHTML = `
+        <tr>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Price</th>
+            <th>Action</th>
+        </tr>
+    `;
+
+    products.forEach((prod, index) => {
+        table.innerHTML += `
+            <tr>
+                <td>${prod.name}</td>
+                <td>${prod.quantity}</td>
+                <td>₹${prod.price}</td>
+                <td>
+                    <button class="btn" onclick="increaseStock(${index})">+</button>
+                    <button class="btn" onclick="decreaseStock(${index})">-</button>
+                    <button class="btn delete-btn" onclick="deleteProduct(${index})">Delete</button>
+                </td>
+            </tr>
+        `;
+    });
+}
+
+function addProduct() {
+    let name = document.getElementById("product").value;
+    let quantity = document.getElementById("quantity").value;
+    let price = document.getElementById("price").value;
+
+    if(name === "" || quantity === "" || price === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    products.push({name, quantity: parseInt(quantity), price: parseInt(price)});
+    localStorage.setItem("products", JSON.stringify(products));
+
+    displayProducts();
+
+    document.getElementById("product").value = "";
+    document.getElementById("quantity").value = "";
+    document.getElementById("price").value = "";
+}
+
+function deleteProduct(index) {
+    products.splice(index, 1);
+    localStorage.setItem("products", JSON.stringify(products));
+    displayProducts();
+}
+
+function increaseStock(index) {
+    products[index].quantity++;
+    localStorage.setItem("products", JSON.stringify(products));
+    displayProducts();
+}
+
+function decreaseStock(index) {
+    if(products[index].quantity > 0) {
+        products[index].quantity--;
+    }
+    localStorage.setItem("products", JSON.stringify(products));
+    displayProducts();
+}
+
+function searchProduct() {
+    let input = document.getElementById("search").value.toLowerCase();
+    let rows = document.querySelectorAll("#inventoryTable tr");
+
+    rows.forEach((row, i) => {
+        if(i === 0) return;
+
+        let text = row.innerText.toLowerCase();
+        row.style.display = text.includes(input) ? "" : "none";
+    });
+}
+
+displayProducts();
+</script>
+
+</body>
+</html>

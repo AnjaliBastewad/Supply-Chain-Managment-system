@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard - SCM</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .container {
+            display: flex;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 200px;
+            background: #333;
+            height: 100vh;
+            padding-top: 20px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            padding: 10px;
+            text-decoration: none;
+        }
+
+        .sidebar a:hover {
+            background: purple;
+        }
+
+        /* Main Content */
+        .main {
+            flex: 1;
+            padding: 20px;
+        }
+
+        /* Cards */
+        .cards {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+        }
+
+        .card-box {
+            background: white;
+            padding: 20px;
+            width: 200px;
+            margin: 10px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 8px 12px;
+            background: purple;
+            color: white;
+            border: none;
+            margin: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header>
+    <div class="logo">SCM Dashboard</div>
+</header>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <a href="index.html">Home</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="supplier.html">Suppliers</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="orders.html">Orders</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <h2>Dashboard Overview</h2>
+
+        <!-- CARDS -->
+        <div class="cards">
+
+            <div class="card-box">
+                <h3>Suppliers</h3>
+                <p>12</p>
+            </div>
+
+            <div class="card-box">
+                <h3>Products</h3>
+                <p>150</p>
+            </div>
+
+            <div class="card-box">
+                <h3>Orders</h3>
+                <p>8</p>
+            </div>
+
+            <div class="card-box">
+                <h3>Revenue</h3>
+                <p>₹50,000</p>
+            </div>
+
+        </div>
+
+        <!-- QUICK ACTIONS -->
+        <h3>Quick Actions</h3>
+        <button class="btn" onclick="addSupplier()">Add Supplier</button>
+        <button class="btn" onclick="addProduct()">Add Product</button>
+
+        <!-- RECENT ORDERS -->
+        <h3>Recent Orders</h3>
+
+        <table border="1">
+            <tr>
+                <th>Order ID</th>
+                <th>Product</th>
+                <th>Status</th>
+            </tr>
+
+            <tr>
+                <td>101</td>
+                <td>Laptop</td>
+                <td>Pending</td>
+            </tr>
+
+            <tr>
+                <td>102</td>
+                <td>Mobile</td>
+                <td>Delivered</td>
+            </tr>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+<script>
+function addSupplier() {
+    alert("Redirect to Add Supplier Page");
+}
+
+function addProduct() {
+    alert("Redirect to Add Product Page");
+}
+</script>
+
+</body>
+</html>
